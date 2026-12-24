@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford Discover 6 • Units 7 &amp; 8 Assessment</title>
+  <style>
+    /* =====================================================================
+       MODERN AESTHETIC STUDIO — 100% OFFLINE VANILLA CSS (ZERO CDNs)
+       ===================================================================== */
+    :root {
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Light Mode Base (Airy Stationery Palette) */
+      --bg-page: #faf7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f0f7;
+      --text-main: #2b2135;
+      --text-muted: #5c4d6b;
+      --text-soft: #857496;
+      --border-light: #e9dfef;
+      --border-strong: #d4c4e0;
+      --shadow-card: 0 14px 36px -14px rgba(64, 38, 86, 0.14);
+      --shadow-sm: 0 2px 10px rgba(64, 38, 86, 0.07);
+
+      /* Active Slide Theme (updated dynamically by JS) */
+      --slide-soft: #fdf2f5;
+      --slide-accent: #b84a6e;
+      --slide-deep: #8f2d4f;
+      --slide-border: #efc9d6;
+      --slide-grad: linear-gradient(135deg, #f9dfe8 0%, #f3e4f4 100%);
+      --slide-header-text: #5f2239;
+
+      /* Semantic Colors (used ONLY post-submit & system states) */
+      --ok-bg: #eef7f3;
+      --ok-border: #4d9a7b;
+      --ok-text: #225440;
+      --bad-bg: #fdf0f3;
+      --bad-border: #c9627e;
+      --bad-text: #7a263e;
+      --warn-bg: #fef7e6;
+      --warn-border: #d9a043;
+      --warn-text: #744d10;
+
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg-page: #140f1a;
+      --bg-surface: #1e1726;
+      --bg-subtle: #282032;
+      --text-main: #f5effa;
+      --text-muted: #d2c5de;
+      --text-soft: #a493b5;
+      --border-light: #352942;
+      --border-strong: #4a3a5c;
+      --shadow-card: 0 18px 44px -14px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+
+      --ok-bg: rgba(34, 84, 64, 0.35);
+      --ok-border: #5eb894;
+      --ok-text: #c2f0dc;
+      --bad-bg: rgba(122, 38, 62, 0.35);
+      --bad-border: #e07c97;
+      --bad-text: #fad2dc;
+      --warn-bg: rgba(116, 77, 16, 0.35);
+      --warn-border: #e3b25d;
+      --warn-text: #fae5be;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(232, 184, 206, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 85%, rgba(184, 164, 227, 0.18), transparent 36%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .hidden { display: none !important; }
+    .no-select {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    /* Dismissible In-App Viewer Banner */
+    .inapp-banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 1.5px solid var(--warn-border);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .inapp-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .banner-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #b84a6e, #7353b5);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px rgba(115, 83, 181, 0.25);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .chip-btn:hover { border-color: var(--border-strong); }
+    .chip-btn:active { transform: scale(0.95); }
+    .icon-only {
+      width: 36px;
+      padding: 0;
+      justify-content: center;
+    }
+    .chip-submit-top {
+      background: var(--slide-accent);
+      border-color: var(--slide-accent);
+      color: #ffffff;
+    }
+    .chip-submit-top:hover { opacity: 0.92; border-color: var(--slide-accent); }
+
+    /* Compact Progress Bar */
+    .progress-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--slide-accent), var(--slide-deep));
+      transition: width 0.35s ease, background 0.3s ease;
+    }
+
+    /* Main Workspace */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Studio Card */
+    .studio-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Welcome Hero */
+    .hero-head {
+      position: relative;
+      padding: 28px 26px 24px;
+      background: linear-gradient(135deg, #fcebf2 0%, #f1eafb 55%, #eaf5f0 100%);
+      border-bottom: 1.5px dashed var(--border-strong);
+      color: #2b2135;
+      overflow: hidden;
+    }
+    html.dark .hero-head {
+      background: linear-gradient(135deg, #2b1a26 0%, #231b35 55%, #172722 100%);
+      color: #f5effa;
+    }
+    .sparkle-corner {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(115, 83, 181, 0.22);
+      color: #5b3d8f;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+    html.dark .eyebrow-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(210, 197, 222, 0.25);
+      color: #e4d4f7;
+    }
+    .hero-head h1 {
+      font-size: clamp(23px, 4.2vw, 31px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .mode-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #d4b8c7;
+      color: #8f2d4f;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(143, 45, 79, 0.08);
+    }
+    html.dark .mode-lock-pill {
+      background: #2e1b26;
+      border-color: #7d3e57;
+      color: #f7c6d7;
+    }
+    .hero-desc {
+      font-size: 14px;
+      color: #514063;
+      max-width: 610px;
+      font-weight: 500;
+    }
+    html.dark .hero-desc { color: #d5c7e3; }
+
+    .card-body { padding: 22px 24px; }
+
+    /* Form Controls */
+    .field-group { margin-bottom: 18px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .text-input:focus {
+      border-color: #8c5db8;
+      box-shadow: 0 0 0 3px rgba(140, 93, 184, 0.18);
+    }
+    .error-inline {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #b84a6e;
+    }
+    html.dark .error-inline { color: #f4a4be; }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .scope-pill {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .scope-pill small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+    .scope-pill.active {
+      background: #f5effb;
+      border-color: #7353b5;
+      color: #523591;
+      box-shadow: 0 0 0 2px rgba(115, 83, 181, 0.14);
+    }
+    html.dark .scope-pill.active {
+      background: #2b2140;
+      border-color: #b093e6;
+      color: #efe8fc;
+    }
+    .blueprint-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #b84a6e 0%, #7353b5 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(115, 83, 181, 0.45);
+    }
+    .btn-primary:hover { opacity: 0.95; }
+    .btn-accent {
+      background: var(--slide-accent);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(43, 33, 53, 0.35);
+    }
+    .btn-accent:hover { opacity: 0.93; }
+    .btn-soft {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-soft:hover { background: var(--slide-soft); border-color: var(--slide-border); }
+    .btn-telegram {
+      background: #229ED9;
+      color: #ffffff;
+    }
+    .kbd-hint {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .kbd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Active Slide Header */
+    .slide-card {
+      border-color: var(--slide-border);
+    }
+    .slide-header {
+      padding: 18px 22px;
+      background: var(--slide-grad);
+      color: var(--slide-header-text);
+      border-bottom: 1.5px dashed var(--slide-border);
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+    .slide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slide-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill-section {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--slide-border);
+      color: var(--slide-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    html.dark .pill-section {
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text-main);
+    }
+    .pill-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--slide-accent);
+      color: #ffffff;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .accent-switch {
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--slide-border);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--slide-deep);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    html.dark .accent-switch {
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text-main);
+    }
+    .listen-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--slide-accent);
+      background: #ffffff;
+      color: var(--slide-deep);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    html.dark .listen-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 15px;
+      color: var(--slide-accent);
+    }
+    .eq-bars span {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+    .speaking .eq-bars span:nth-child(1) { animation: eqPulse 0.55s infinite ease-in-out 0s; }
+    .speaking .eq-bars span:nth-child(2) { animation: eqPulse 0.55s infinite ease-in-out 0.14s; }
+    .speaking .eq-bars span:nth-child(3) { animation: eqPulse 0.55s infinite ease-in-out 0.28s; }
+    .speaking .eq-bars span:nth-child(4) { animation: eqPulse 0.55s infinite ease-in-out 0.42s; }
+
+    .audio-notice {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slide-deep);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    html.dark .audio-notice {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-main);
+    }
+
+    /* Visual Artwork, Letter Tiles, Word Chips */
+    .visual-slot {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .svg-frame {
+      width: 100%;
+      max-width: 390px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--slide-border);
+      background: var(--slide-soft);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .letter-tile {
+      width: 40px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--slide-soft);
+      border: 1.5px solid var(--slide-border);
+      border-bottom-width: 3.5px;
+      color: var(--slide-deep);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(43, 33, 53, 0.06);
+    }
+    html.dark .letter-tile { color: var(--text-main); }
+
+    .word-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .word-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--slide-soft);
+      border: 1.5px solid var(--slide-border);
+      color: var(--slide-deep);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    html.dark .word-chip { color: var(--text-main); }
+
+    .target-word-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--slide-soft);
+      border: 1.5px solid var(--slide-border);
+      color: var(--slide-deep);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    html.dark .target-word-badge { color: var(--text-main); }
+
+    /* Prompt Box & Blank Underline */
+    .prompt-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+    .prompt-text {
+      font-size: clamp(16.5px, 2.5vw, 19.5px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 58px;
+      border-bottom: 2.5px dashed var(--slide-accent);
+      margin: 0 3px;
+      transform: translateY(-2px);
+    }
+
+    /* Options Grid (Strictly Neutral Selection in Exam Mode) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--slide-border);
+      background: var(--slide-soft);
+      transform: translateY(-1px);
+    }
+    .opt-btn:active { transform: scale(0.985); }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .opt-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      flex: 1;
+    }
+    .opt-saved-tag {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slide-accent);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    /* Selected state (neutral theme accent — NO green/red!) */
+    .opt-btn.selected {
+      background: var(--slide-soft);
+      border-color: var(--slide-accent);
+      border-width: 2px;
+      box-shadow: 0 4px 14px -6px var(--slide-accent);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--slide-accent);
+      border-color: var(--slide-accent);
+      color: #ffffff;
+    }
+    .opt-btn.selected .opt-saved-tag { display: inline-block; }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .answered-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modals & Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(25, 16, 35, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; }
+
+    /* Question Navigator Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .grid-tile {
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .grid-tile:hover { transform: scale(1.06); }
+    .grid-tile.done {
+      border-style: solid;
+      border-color: var(--slide-accent);
+      background: var(--slide-soft);
+      color: var(--slide-deep);
+    }
+    html.dark .grid-tile.done { color: var(--text-main); }
+    .grid-tile.current {
+      box-shadow: 0 0 0 3px var(--slide-accent);
+      font-weight: 900;
+    }
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    /* Post-Exam Results & Scorecard */
+    .score-hero {
+      padding: 26px 24px;
+      background: linear-gradient(135deg, #fcebf2 0%, #f1eafb 55%, #eaf5f0 100%);
+      border-bottom: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #2b2135;
+    }
+    html.dark .score-hero {
+      background: linear-gradient(135deg, #2b1a26 0%, #231b35 55%, #172722 100%);
+      color: #f5effa;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .ring-frac {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+    .perf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-strong);
+      color: #5b3d8f;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    html.dark .perf-badge {
+      background: rgba(0, 0, 0, 0.35);
+      color: #e4d4f7;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-cell {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+    .meta-cell span {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+    .meta-cell strong {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .unit-bars {
+      margin-bottom: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-strong);
+      margin-bottom: 18px;
+    }
+    .shield-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .shield-clean {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+    .shield-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .verify-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.05em;
+    }
+
+    .results-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    /* Post-Exam Review Section */
+    .review-panel {
+      margin-top: 18px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: #7353b5;
+      border-color: #7353b5;
+      color: #ffffff;
+    }
+    .review-list {
+      display: grid;
+      gap: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .rev-card {
+      padding: 15px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+    .rev-card.rev-ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+    .rev-card.rev-bad {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+    }
+    .rev-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .grammar-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #7353b5;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .rev-svg-thumb {
+      max-width: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    .rev-explanation {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--text-main);
+    }
+    html.dark .rev-explanation {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #2b2135;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    html.dark .toast {
+      background: #f5effa;
+      color: #2b2135;
+    }
+
+    .footer-credit {
+      text-align: center;
+      padding: 14px 16px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .card-body { padding: 18px; }
+      .hero-head { padding: 22px 18px 18px; }
+      .nav-bar { flex-direction: column; align-items: stretch; }
+      .nav-btns { justify-content: space-between; }
+      .nav-btns .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas (Pastel Studio Burst for >= 80%) -->
+  <canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:75;" class="hidden"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Saved!</div>
+
+  <!-- In-App Browser Detector Banner -->
+  <div id="inapp-banner" class="inapp-banner hidden" role="status">
+    <div class="inapp-banner-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>Tip: Opened inside an app viewer? Tap <strong>⋮ → Open in Chrome / Safari</strong> for voice audio &amp; direct scorecard downloads.</span>
+    </div>
+    <button type="button" class="banner-close" onclick="dismissInAppBanner()" aria-label="Dismiss tip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">OD6</div>
+        <div class="brand-text">
+          <div class="brand-title">Oxford Discover 6 • Units 7 &amp; 8 Assessment</div>
+          <div class="brand-sub">Teacher Hassani-Nejad • Diploma Language Center</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="top-grid-btn" class="chip-btn hidden" onclick="openNavGrid()" title="Question Navigator Grid">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Grid</span>
+        </button>
+
+        <button type="button" id="top-submit-btn" class="chip-btn chip-submit-top hidden" onclick="openSubmitModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Submit Exam</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="chip-btn icon-only" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0d28c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="progress-wrap" class="progress-wrap hidden">
+      <div class="progress-row">
+        <span id="progress-label">1 / 51 • 2%</span>
+        <span id="answered-top">Answered: 0 / 51</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- ==================== 1. WELCOME SCREEN ==================== -->
+    <section id="welcome-screen" class="studio-card animate-in">
+      <div class="hero-head">
+        <!-- Decorative Minimal Sparkles SVG -->
+        <svg class="sparkle-corner" width="82" height="62" viewBox="0 0 82 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M52 4L55.5 14.5L66 18L55.5 21.5L52 32L48.5 21.5L38 18L48.5 14.5L52 4Z" fill="#b84a6e" opacity="0.32"/>
+          <path d="M22 26L24.2 32.8L31 35L24.2 37.2L22 44L19.8 37.2L13 35L19.8 32.8L22 26Z" fill="#7353b5" opacity="0.32"/>
+          <circle cx="70" cy="42" r="3.5" fill="#3b7a62" opacity="0.38"/>
+        </svg>
+
+        <div class="eyebrow-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+          <span>Oxford Discover 6 • Units 7 &amp; 8</span>
+        </div>
+
+        <h1>Units 7 &amp; 8 Assessment Studio</h1>
+
+        <div class="mode-lock-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Exam Mode · Answers Locked Until End</span>
+        </div>
+
+        <p class="hero-desc">
+          Choose your answers freely and go back anytime before submitting. Full answer keys, grammar shortcuts, and your verified certificate unlock right after you submit.
+        </p>
+      </div>
+
+      <div class="card-body">
+        <form id="start-form" novalidate>
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name</label>
+            <input type="text" id="student-name" class="text-input" placeholder="Enter your full name..." autocomplete="name" required />
+            <div id="name-error" class="error-inline hidden">Please enter your name before starting the exam.</div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Choose Scope</span>
+            <div class="scope-grid" id="scope-grid">
+              <button type="button" class="scope-pill active" data-scope="all" onclick="setScope('all')">
+                All Units
+                <small>51 Qs</small>
+              </button>
+              <button type="button" class="scope-pill" data-scope="u7" onclick="setScope('u7')">
+                Unit 7 Only
+                <small>26 Qs</small>
+              </button>
+              <button type="button" class="scope-pill" data-scope="u8" onclick="setScope('u8')">
+                Unit 8 Only
+                <small>25 Qs</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="blueprint-note">
+            Unit 7: 26 items • Unit 8: 25 items (Part B dictation 4-33 omitted)
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span>Start Exam</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <div class="kbd-hint">
+            <span class="kbd-pill">
+              <strong>1–4</strong> pick • <strong>← / →</strong> move • <strong>R</strong> listen
+            </span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE EXAM SLIDE ==================== -->
+    <section id="quiz-screen" class="studio-card slide-card no-select hidden">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <div class="slide-badges">
+            <span id="slide-section" class="pill-section">Unit 7 · Part A (Vocab)</span>
+            <span id="slide-counter" class="pill-counter">1 / 51</span>
+          </div>
+
+          <div class="audio-controls">
+            <button type="button" id="accent-btn" class="accent-switch" onclick="toggleAccent()" title="Toggle British or American Voice">
+              🇬🇧 UK
+            </button>
+            <button type="button" id="listen-btn" class="listen-btn" onclick="speakCurrent()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span id="listen-text">Listen</span>
+              <span id="eq-bars" class="eq-bars hidden" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="audio-notice" class="audio-notice hidden"></div>
+      </div>
+
+      <div class="card-body">
+        <div id="visual-slot" class="visual-slot hidden"></div>
+
+        <div class="prompt-box">
+          <p id="prompt-text" class="prompt-text">Question prompt...</p>
+        </div>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <div class="nav-bar">
+          <span id="answered-pill" class="answered-pill">Answered: 0 / 51</span>
+          <div class="nav-btns">
+            <button type="button" id="prev-btn" class="btn btn-soft" onclick="goPrev()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Previous</span>
+            </button>
+            <button type="button" id="next-btn" class="btn btn-accent" onclick="goNextOrSubmit()">
+              <span id="next-label">Next</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. POST-EXAM RESULTS SCREEN ==================== -->
+    <section id="results-screen" class="hidden animate-in">
+      <div class="studio-card">
+        <div class="score-hero">
+          <div style="flex:1;min-width:220px;">
+            <div class="perf-badge" id="perf-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="perf-badge-text">Awesome Work</span>
+            </div>
+            <h2 style="font-size:25px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;">Exam Results Unlocked</h2>
+            <p style="font-size:13.5px;opacity:0.86;font-weight:600;">Oxford Discover 6 • Units 7 &amp; 8 Assessment</p>
+          </div>
+
+          <div class="ring-wrap">
+            <svg width="116" height="116" viewBox="0 0 116 116" style="transform:rotate(-90deg);">
+              <circle cx="58" cy="58" r="48" fill="none" stroke="rgba(115,83,181,0.18)" stroke-width="11"/>
+              <circle id="ring-progress" cx="58" cy="58" r="48" fill="none" stroke="#7353b5" stroke-width="11" stroke-linecap="round"
+                      stroke-dasharray="301.59" stroke-dashoffset="301.59" style="transition:stroke-dashoffset 1s cubic-bezier(0.16,1,0.3,1);"/>
+            </svg>
+            <div class="ring-center">
+              <span id="ring-pct" class="ring-pct">0%</span>
+              <span id="ring-frac" class="ring-frac">0 / 51</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <span>Student</span>
+              <strong id="res-name">—</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Scope</span>
+              <strong id="res-scope">—</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Completed</span>
+              <strong id="res-date">—</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Mode</span>
+              <strong>Exam Mode</strong>
+            </div>
+          </div>
+
+          <div class="unit-bars">
+            <div id="u7-bar-wrap">
+              <div class="bar-head">
+                <span style="color:#b84a6e;">Unit 7 Accuracy</span>
+                <span id="u7-bar-text" style="font-family:var(--font-mono);">0 / 26 (0%)</span>
+              </div>
+              <div class="bar-track">
+                <div id="u7-bar-fill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,#e4a0b7,#b84a6e);"></div>
+              </div>
+            </div>
+            <div id="u8-bar-wrap">
+              <div class="bar-head">
+                <span style="color:#3b7a62;">Unit 8 Accuracy</span>
+                <span id="u8-bar-text" style="font-family:var(--font-mono);">0 / 25 (0%)</span>
+              </div>
+              <div class="bar-track">
+                <div id="u8-bar-fill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,#90c9b1,#3b7a62);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <div id="res-shield-badge" class="shield-badge shield-clean">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="res-shield-text">Clean Session · 0 Alerts</span>
+            </div>
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-soft);display:block;text-align:right;">Verification Code</span>
+              <span id="res-verify-code" class="verify-code">OD6-78-0000-0000</span>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" onclick="downloadCertificatePNG()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Certificate PNG</span>
+            </button>
+            <a id="telegram-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Share on Telegram</span>
+            </a>
+            <button type="button" class="btn btn-soft" onclick="copyReceipt()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Text Receipt</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="retakeExam()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Retake Exam</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Answers Panel -->
+      <div class="review-panel">
+        <h3 style="font-size:17px;font-weight:800;">Answer Key &amp; Grammar Shortcuts</h3>
+        <p style="font-size:12.5px;color:var(--text-soft);margin-top:2px;">Filter to review every item, just the tricky ones, or by unit.</p>
+        <div class="filter-row" id="review-filters">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="renderReview('all')">All</button>
+          <button type="button" class="filter-chip" data-filter="missed" onclick="renderReview('missed')">Missed Only</button>
+          <button type="button" class="filter-chip" data-filter="u7" onclick="renderReview('u7')">Unit 7</button>
+          <button type="button" class="filter-chip" data-filter="u8" onclick="renderReview('u8')">Unit 8</button>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-credit">
+    Made with ♥ by Teacher Hassani-Nejad • Diploma Language Center
+  </footer>
+
+  <!-- Question Navigator Grid Modal -->
+  <div id="grid-modal" class="overlay hidden" onclick="if(event.target===this) closeNavGrid()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Question Navigator</h3>
+        <button type="button" class="chip-btn icon-only" onclick="closeNavGrid()" aria-label="Close navigator">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="grid-legend">
+        <span>● Filled = Answered</span>
+        <span>◌ Dashed = Unanswered</span>
+        <span>◎ Ring = Current</span>
+      </div>
+      <div id="nav-grid" class="nav-grid"></div>
+      <button type="button" class="btn btn-primary" onclick="closeNavGrid(); openSubmitModal();">Ready to Submit Exam</button>
+    </div>
+  </div>
+
+  <!-- Confirm Submission Modal -->
+  <div id="submit-modal" class="overlay hidden" onclick="if(event.target===this) closeSubmitModal()">
+    <div class="modal-card" style="text-align:center;">
+      <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:var(--slide-soft);color:var(--slide-accent);display:flex;align-items:center;justify-content:center;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:6px;">Ready to turn in?</h3>
+      <p id="submit-summary-text" style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">
+        You have answered 0 of 51 questions.
+      </p>
+      <div style="display:grid;gap:9px;">
+        <button type="button" id="jump-unanswered-btn" class="btn btn-soft hidden" onclick="jumpFirstUnanswered()">Review Unanswered</button>
+        <button type="button" class="btn btn-primary" onclick="submitExam()">Submit &amp; Unlock Results</button>
+        <button type="button" class="btn btn-soft" onclick="closeSubmitModal()">Keep Working</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Focus Shield Overlay -->
+  <div id="focus-shield" class="overlay hidden">
+    <div class="modal-card" style="text-align:center;">
+      <div style="width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:var(--warn-bg);color:var(--warn-border);display:flex;align-items:center;justify-content:center;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:6px;">Focus Shield Active</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;">
+        Please return to your exam tab. Switching tabs, copying text, or taking screenshots during the exam is logged on your final scorecard.
+      </p>
+      <p id="shield-count-text" style="font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--bad-text);margin-bottom:18px;">
+        Alerts logged: 1
+      </p>
+      <button type="button" class="btn btn-primary" onclick="dismissFocusShield()">Return to Exam</button>
+    </div>
+  </div>
+
+  <!-- Certificate Preview / Press-and-Hold Modal -->
+  <div id="cert-modal" class="overlay hidden" onclick="if(event.target===this) closeCertModal()">
+    <div class="modal-card" style="max-width:520px;text-align:center;">
+      <div class="modal-head">
+        <h3>Official Scorecard PNG</h3>
+        <button type="button" class="chip-btn icon-only" onclick="closeCertModal()" aria-label="Close preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">
+        <strong>Press and hold</strong> (mobile) or right-click the image below to save your certificate to your gallery.
+      </p>
+      <img id="cert-preview-img" alt="Oxford Discover 6 Units 7 and 8 Certificate" style="width:100%;border-radius:14px;border:1px solid var(--border-strong);margin-bottom:14px;" />
+      <button type="button" class="btn btn-primary" onclick="closeCertModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- Hidden Native HTML5 Canvas for Certificate PNG (1000 x 1260) -->
+  <canvas id="cert-canvas" width="1000" height="1260" class="hidden"></canvas>
+
+  <script>
+    /* =====================================================================
+       1. CUSTOM PASTEL-LINE INLINE SVG ILLUSTRATIONS (7 TOTAL, 100% OFFLINE)
+       ===================================================================== */
+    const SVGS = {
+      triangle: `<svg viewBox="0 0 280 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equilateral triangle with all three sides labeled 3 inches">
+        <polygon points="140,24 56,144 224,144" fill="#f7eefc" stroke="#7353b5" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Tick marks on all 3 sides -->
+        <line x1="92" y1="81" x2="104" y2="87" stroke="#b84a6e" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="188" y1="81" x2="176" y2="87" stroke="#b84a6e" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="140" y1="138" x2="140" y2="150" stroke="#b84a6e" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="64" y="88" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#523591" text-anchor="middle">3 inches</text>
+        <text x="216" y="88" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#523591" text-anchor="middle">3 inches</text>
+        <text x="140" y="168" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#523591" text-anchor="middle">3 inches</text>
+      </svg>`,
+
+      van: `<svg viewBox="0 0 320 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Moving van labeled Miller's Movers with a cardboard box beside it">
+        <line x1="14" y1="146" x2="306" y2="146" stroke="#c8d8cf" stroke-width="3" stroke-linecap="round"/>
+        <!-- Box beside van -->
+        <rect x="24" y="106" width="38" height="38" rx="4" fill="#f9e6d8" stroke="#c76342" stroke-width="2.4"/>
+        <line x1="24" y1="118" x2="62" y2="118" stroke="#c76342" stroke-width="1.8"/>
+        <line x1="43" y1="106" x2="43" y2="118" stroke="#c76342" stroke-width="1.8"/>
+        <!-- Van Cargo Body -->
+        <rect x="78" y="42" width="144" height="86" rx="8" fill="#fdf2f5" stroke="#8f2d4f" stroke-width="2.6"/>
+        <!-- Van Cab -->
+        <path d="M222,72 L262,72 C272,72 280,82 286,98 L286,128 L222,128 Z" fill="#f0f5fc" stroke="#8f2d4f" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Cab Window -->
+        <path d="M231,82 L259,82 C266,82 271,88 275,98 L231,98 Z" fill="#d9e6fa" stroke="#496db0" stroke-width="1.8"/>
+        <!-- Wheels -->
+        <circle cx="122" cy="134" r="15" fill="#463854" stroke="#2b2135" stroke-width="2"/>
+        <circle cx="122" cy="134" r="6" fill="#f5effa"/>
+        <circle cx="256" cy="134" r="15" fill="#463854" stroke="#2b2135" stroke-width="2"/>
+        <circle cx="256" cy="134" r="6" fill="#f5effa"/>
+        <!-- Lettering -->
+        <text x="150" y="80" font-family="system-ui,sans-serif" font-size="16" font-weight="800" fill="#8f2d4f" text-anchor="middle">Miller's</text>
+        <text x="150" y="100" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#b84a6e" text-anchor="middle">Movers</text>
+      </svg>`,
+
+      lab: `<svg viewBox="0 0 280 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel science lab with Erlenmeyer flask, bubbles, and test tube in stand">
+        <line x1="28" y1="146" x2="252" y2="146" stroke="#b9d6c8" stroke-width="3" stroke-linecap="round"/>
+        <!-- Erlenmeyer Flask -->
+        <path d="M92,38 L116,38 L116,74 L148,136 C150,141 146,146 140,146 L68,146 C62,146 58,141 60,136 L92,74 Z" fill="#ffffff" stroke="#3b7a62" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Liquid inside Flask -->
+        <path d="M77,104 L131,104 L146,134 C147,139 144,143 139,143 L69,143 C64,143 61,139 62,134 Z" fill="#bfe6d5"/>
+        <!-- Bubbles -->
+        <circle cx="96" cy="118" r="4" fill="#ffffff" opacity="0.9"/>
+        <circle cx="114" cy="126" r="5" fill="#ffffff" opacity="0.85"/>
+        <circle cx="104" cy="94" r="3" fill="#90c9b1"/>
+        <circle cx="100" cy="64" r="2.5" fill="#b8a4e3"/>
+        <circle cx="109" cy="48" r="2" fill="#e4a0b7"/>
+        <!-- Rim -->
+        <line x1="86" y1="38" x2="122" y2="38" stroke="#285947" stroke-width="4" stroke-linecap="round"/>
+        <!-- Stand & Slanted Test Tube -->
+        <rect x="172" y="138" width="52" height="8" rx="3" fill="#d9c6eb" stroke="#7353b5" stroke-width="1.8"/>
+        <line x1="184" y1="138" x2="184" y2="86" stroke="#7353b5" stroke-width="2.6" stroke-linecap="round"/>
+        <g transform="rotate(24 202 88)">
+          <rect x="192" y="54" width="20" height="72" rx="10" fill="#ffffff" stroke="#b84a6e" stroke-width="2.4"/>
+          <path d="M193,92 L211,92 L211,116 C211,121 207,125 202,125 C197,125 193,121 193,116 Z" fill="#f7c8d8"/>
+        </g>
+      </svg>`,
+
+      wings: `<svg viewBox="0 0 320 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pair of mirrored symmetrical bird wings flanking a dashed line of symmetry">
+        <!-- Vertical Symmetry Axis -->
+        <line x1="160" y1="16" x2="160" y2="148" stroke="#b84a6e" stroke-width="2" stroke-dasharray="6 5"/>
+        <!-- Left Wing -->
+        <path d="M152,96 C128,44 76,28 24,36 C36,56 48,66 64,74 C52,78 44,86 38,96 C58,98 74,98 92,94 C78,108 72,118 68,128 C98,124 128,116 152,102 Z"
+              fill="#e4edf9" stroke="#496db0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M148,96 Q104,64 56,48" fill="none" stroke="#496db0" stroke-width="1.6" opacity="0.65"/>
+        <path d="M146,98 Q106,82 68,84" fill="none" stroke="#496db0" stroke-width="1.6" opacity="0.65"/>
+        <!-- Right Wing (Exact Mirror) -->
+        <g transform="translate(320,0) scale(-1,1)">
+          <path d="M152,96 C128,44 76,28 24,36 C36,56 48,66 64,74 C52,78 44,86 38,96 C58,98 74,98 92,94 C78,108 72,118 68,128 C98,124 128,116 152,102 Z"
+                fill="#e4edf9" stroke="#496db0" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M148,96 Q104,64 56,48" fill="none" stroke="#496db0" stroke-width="1.6" opacity="0.65"/>
+          <path d="M146,98 Q106,82 68,84" fill="none" stroke="#496db0" stroke-width="1.6" opacity="0.65"/>
+        </g>
+        <circle cx="160" cy="96" r="6" fill="#ffffff" stroke="#b84a6e" stroke-width="2.2"/>
+      </svg>`,
+
+      painting: `<svg viewBox="0 0 280 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Framed art-gallery landscape painting with layered pastel mountains and sun">
+        <!-- Soft Wall Shadow -->
+        <rect x="64" y="24" width="160" height="140" rx="8" fill="#dfd4e8" opacity="0.6"/>
+        <!-- Outer Wooden Frame -->
+        <rect x="56" y="16" width="160" height="140" rx="6" fill="#f3e2d3" stroke="#9c6b4d" stroke-width="4"/>
+        <!-- Inner Mat -->
+        <rect x="70" y="30" width="132" height="112" rx="2" fill="#fffaf5" stroke="#c8a88e" stroke-width="1.5"/>
+        <!-- Sky Canvas -->
+        <rect x="78" y="38" width="116" height="96" fill="#f2eefa"/>
+        <!-- Warm Sun -->
+        <circle cx="158" cy="64" r="14" fill="#f7d59c"/>
+        <!-- Far Mountain -->
+        <path d="M78,118 L112,74 L144,110 L170,82 L194,112 L194,134 L78,134 Z" fill="#c7b8e6"/>
+        <!-- Near Mountain -->
+        <path d="M78,134 L106,96 L138,128 L164,104 L194,134 Z" fill="#9bc7b5"/>
+        <!-- Gallery Hanging Wire Hint -->
+        <polyline points="104,16 136,4 168,16" fill="none" stroke="#9c6b4d" stroke-width="1.6"/>
+      </svg>`,
+
+      graduate: `<svg viewBox="0 0 280 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graduation cap with tassel beside a rolled diploma tied with a blush ribbon">
+        <!-- Sparkle Accents -->
+        <path d="M54 32L57 41L66 44L57 47L54 56L51 47L42 44L51 41Z" fill="#e4a0b7"/>
+        <path d="M226 28L228 34L234 36L228 38L226 44L224 38L218 36L224 34Z" fill="#b8a4e3"/>
+        <!-- Graduation Mortarboard Cap -->
+        <path d="M96,74 L148,50 L200,74 L148,98 Z" fill="#5b467a" stroke="#2b2135" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M116,84 L116,104 C116,110 180,110 180,104 L180,84" fill="#7353b5" stroke="#2b2135" stroke-width="2.2"/>
+        <!-- Tassel -->
+        <circle cx="148" cy="74" r="3.5" fill="#f0d28c"/>
+        <path d="M148,74 L184,84 L184,114" fill="none" stroke="#d9a043" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M180,114 L188,114 L186,124 L182,124 Z" fill="#f0d28c" stroke="#ad7424" stroke-width="1.2"/>
+        <!-- Rolled Diploma Scroll -->
+        <rect x="74" y="124" width="136" height="22" rx="11" fill="#fffaf0" stroke="#a68a64" stroke-width="2.2"/>
+        <ellipse cx="206" cy="135" rx="5" ry="10" fill="#efe2ca" stroke="#a68a64" stroke-width="1.8"/>
+        <!-- Blush Ribbon Bow -->
+        <rect x="134" y="122" width="14" height="26" rx="3" fill="#e4a0b7" stroke="#8f2d4f" stroke-width="1.6"/>
+        <ellipse cx="126" cy="128" rx="9" ry="5" transform="rotate(-18 126 128)" fill="#f2b8cb" stroke="#8f2d4f" stroke-width="1.5"/>
+        <ellipse cx="156" cy="128" rx="9" ry="5" transform="rotate(18 156 128)" fill="#f2b8cb" stroke="#8f2d4f" stroke-width="1.5"/>
+      </svg>`,
+
+      map: `<svg viewBox="0 0 280 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torn ancient parchment map fragment with compass rose and dashed explorer route">
+        <!-- Soft Shadow -->
+        <path d="M56,36 L112,28 L152,38 L220,26 L232,68 L222,110 L234,148 L178,156 L130,144 L76,158 L54,122 L64,76 Z" fill="#dfd2be" opacity="0.55"/>
+        <!-- Torn Parchment Fragment -->
+        <path d="M50,30 L106,22 L146,32 L214,20 L226,62 L216,104 L228,142 L172,150 L124,138 L70,152 L48,116 L58,70 Z"
+              fill="#fdf3dc" stroke="#a9824f" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Compass Rose -->
+        <circle cx="96" cy="68" r="14" fill="none" stroke="#8f683a" stroke-width="1.4" opacity="0.75"/>
+        <path d="M96,48 L99,68 L96,88 L93,68 Z" fill="#c76342" opacity="0.8"/>
+        <path d="M76,68 L96,65 L116,68 L96,71 Z" fill="#8f683a" opacity="0.7"/>
+        <!-- Tiny Curved Mountain Peaks -->
+        <polyline points="140,76 150,60 160,76 168,64 178,76" fill="none" stroke="#8f683a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Dashed Explorer Route & X -->
+        <path d="M88,118 Q126,96 144,116 T188,108" fill="none" stroke="#b84a6e" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <g stroke="#8f2d4f" stroke-width="3" stroke-linecap="round">
+          <line x1="184" y1="100" x2="196" y2="112"/>
+          <line x1="196" y1="100" x2="184" y2="112"/>
+        </g>
+      </svg>`
+    };
+
+    /* =====================================================================
+       2. 6 ROTATING PASTEL-CHIC SLIDE THEMES
+       ===================================================================== */
+    const THEMES = [
+      {
+        name: "Rose Quartz & Berry",
+        light: { soft: "#fdf2f5", accent: "#b84a6e", deep: "#8f2d4f", border: "#efc9d6", grad: "linear-gradient(135deg, #fbe4ec 0%, #f5e5f2 100%)", hText: "#5e2036" },
+        dark:  { soft: "#2b1924", accent: "#d97898", deep: "#f5c1d3", border: "#593246", grad: "linear-gradient(135deg, #331c29 0%, #2a1a30 100%)", hText: "#fae3ec" }
+      },
+      {
+        name: "Lavender Mist & Iris",
+        light: { soft: "#f5f1fc", accent: "#7353b5", deep: "#523591", border: "#d9ccf0", grad: "linear-gradient(135deg, #ede5fa 0%, #e5eaf9 100%)", hText: "#3a256b" },
+        dark:  { soft: "#221b33", accent: "#9e82de", deep: "#dfd4f7", border: "#443666", grad: "linear-gradient(135deg, #29203d 0%, #1d2238 100%)", hText: "#ede6fc" }
+      },
+      {
+        name: "Sage & Eucalyptus",
+        light: { soft: "#f0f8f4", accent: "#3b7a62", deep: "#285947", border: "#c3e0d3", grad: "linear-gradient(135deg, #e1f2ea 0%, #e7f0f5 100%)", hText: "#1d4234" },
+        dark:  { soft: "#172621", accent: "#6cb096", deep: "#c7ebd9", border: "#2f4f44", grad: "linear-gradient(135deg, #1a2d27 0%, #18252d 100%)", hText: "#dff5eb" }
+      },
+      {
+        name: "Peach Coral & Terracotta",
+        light: { soft: "#fff4ee", accent: "#c76342", deep: "#9c4327", border: "#f2cfc1", grad: "linear-gradient(135deg, #fce7dc 0%, #faebd9 100%)", hText: "#6b2d19" },
+        dark:  { soft: "#2b1d17", accent: "#e08767", deep: "#f7d1c1", border: "#593b2f", grad: "linear-gradient(135deg, #33211a 0%, #2e2418 100%)", hText: "#fae5db" }
+      },
+      {
+        name: "Periwinkle & Twilight Blue",
+        light: { soft: "#f0f5fc", accent: "#496db0", deep: "#314f8a", border: "#c7d7f0", grad: "linear-gradient(135deg, #e2ecfa 0%, #eae6f7 100%)", hText: "#233966" },
+        dark:  { soft: "#182133", accent: "#7da0e0", deep: "#ceddf7", border: "#324466", grad: "linear-gradient(135deg, #1b253b 0%, #241f38 100%)", hText: "#e1ebfc" }
+      },
+      {
+        name: "Honey Butter & Amber Rose",
+        light: { soft: "#fdf8ed", accent: "#ad7424", deep: "#825210", border: "#edd8b0", grad: "linear-gradient(135deg, #faf0d7 0%, #f7e6e8 100%)", hText: "#59380b" },
+        dark:  { soft: "#292115", accent: "#d9a252", deep: "#f5e0ba", border: "#544429", grad: "linear-gradient(135deg, #302617 0%, #2d1e22 100%)", hText: "#f7ebd5" }
+      }
+    ];
+
+    /* =====================================================================
+       3. COMPLETE 51-QUESTION BANK (EXACT VERIFIED DATA)
+       ===================================================================== */
+    const BANK = [
+      // === UNIT 7 (26 QUESTIONS) ===
+      // Part A
+      { id: "U7-A1", unit: "u7", section: "Unit 7 · Part A (Vocab)", prompt: "We will have to drive ____ six miles to our new school.", options: ["approximately", "aesthetically", "identically", "symmetrically"], correctText: "approximately", explanation: "Approximately means roughly or close to an exact number or distance." },
+      { id: "U7-A2", unit: "u7", section: "Unit 7 · Part A (Vocab)", prompt: "Your solution to this problem is also very ____.", options: ["practical", "constituent", "translational", "internal"], correctText: "practical", explanation: "Practical means sensible, useful, and effective in real-life situations." },
+      { id: "U7-A3", unit: "u7", section: "Unit 7 · Part A (Vocab)", prompt: "We must measure the ____ of the room before buying a rug.", options: ["dimensions", "structures", "repetitions", "intersections"], correctText: "dimensions", explanation: "Dimensions are the measurable lengths, widths, and heights of a space or object." },
+      { id: "U7-A4", unit: "u7", section: "Unit 7 · Part A (Vocab)", prompt: "There was a 10-minute ____ between the first and second acts of the play.", options: ["intermission", "reproduction", "arrangement", "hesitation"], correctText: "intermission", explanation: "An intermission is a short break between the acts of a play, concert, or performance." },
+
+      // Part B (Inline SVG Visual Vocab)
+      { id: "U7-B1", unit: "u7", section: "Unit 7 · Part B (Visual Vocab)", svgKey: "triangle", prompt: "The three sides of this ____ triangle are each three inches long.", options: ["equilateral", "infinite", "internal", "aesthetic"], correctText: "equilateral", explanation: "An equilateral triangle has all three sides equal in length (3 inches each)." },
+      { id: "U7-B2", unit: "u7", section: "Unit 7 · Part B (Visual Vocab)", svgKey: "van", prompt: "The moving van will ____ furniture from one location to another.", options: ["transport", "hesitate", "measure", "arrange"], correctText: "transport", explanation: "To transport means to carry or move people or goods (like furniture) from one place to another." },
+      { id: "U7-B3", unit: "u7", section: "Unit 7 · Part B (Visual Vocab)", svgKey: "lab", prompt: "Rose completed the science ____ in the high school laboratory.", options: ["experiment", "intermission", "dimension", "structure"], correctText: "experiment", explanation: "A science experiment is a carefully planned test carried out in a laboratory to observe or discover something." },
+      { id: "U7-B4", unit: "u7", section: "Unit 7 · Part B (Visual Vocab)", svgKey: "wings", prompt: "An eagle's wings have the same shape. They are ____.", options: ["symmetrical", "practical", "infinite", "constituent"], correctText: "symmetrical", explanation: "Symmetrical means two halves match as mirror images across a central line—just like an eagle's wings." },
+
+      // Part C (Unscramble Tiles & Match Definitions)
+      { id: "U7-C1", unit: "u7", section: "Unit 7 · Part C (Unscramble)", tiles: "ALNINERT", prompt: "Unscramble the letters to form a Unit 7 vocabulary word.", options: ["internal", "interval", "external", "integral"], correctText: "internal", explanation: "A-L-N-I-N-E-R-T unscrambles to internal, meaning on the inside." },
+      { id: "U7-C2", unit: "u7", section: "Unit 7 · Part C (Unscramble)", tiles: "NINIFTEI", prompt: "Unscramble the letters to form a Unit 7 vocabulary word.", options: ["infinite", "definite", "intimate", "finished"], correctText: "infinite", explanation: "N-I-N-I-F-T-E-I unscrambles to infinite, meaning extending without end." },
+      { id: "U7-C3", unit: "u7", section: "Unit 7 · Part C (Unscramble)", tiles: "TICEAETHS", prompt: "Unscramble the letters to form a Unit 7 vocabulary word.", options: ["aesthetic", "athletic", "authentic", "ecstatic"], correctText: "aesthetic", explanation: "T-I-C-E-A-E-T-H-S unscrambles to aesthetic, relating to beauty in art or appearance." },
+      { id: "U7-C4", unit: "u7", section: "Unit 7 · Part C (Unscramble)", tiles: "TSUCRURTE", prompt: "Unscramble the letters to form a Unit 7 vocabulary word.", options: ["structure", "sculpture", "fracture", "furniture"], correctText: "structure", explanation: "T-S-U-C-R-U-R-T-E unscrambles to structure, meaning something built (like a building or bridge)." },
+      { id: "U7-C5", unit: "u7", section: "Unit 7 · Part C (Match Definition)", badgeWord: "internal", prompt: "Choose the matching definition for: internal", options: ["being on the inside", "something that extends without an end", "something that is very beautiful to look at", "anything that is built, such as a school"], correctText: "being on the inside", explanation: "Internal means located or happening on the inside (opposite of external)." },
+      { id: "U7-C6", unit: "u7", section: "Unit 7 · Part C (Match Definition)", badgeWord: "infinite", prompt: "Choose the matching definition for: infinite", options: ["something that extends without an end", "being on the inside", "something that is very beautiful to look at", "anything that is built, such as a school"], correctText: "something that extends without an end", explanation: "Infinite means boundless or endless—it goes on without stopping." },
+      { id: "U7-C7", unit: "u7", section: "Unit 7 · Part C (Match Definition)", badgeWord: "aesthetic", prompt: "Choose the matching definition for: aesthetic", options: ["something that is very beautiful to look at", "anything that is built, such as a school", "something that extends without an end", "being on the inside"], correctText: "something that is very beautiful to look at", explanation: "Aesthetic describes beauty, pleasing design, or visual appeal." },
+      { id: "U7-C8", unit: "u7", section: "Unit 7 · Part C (Match Definition)", badgeWord: "structure", prompt: "Choose the matching definition for: structure", options: ["anything that is built, such as a school", "something that is very beautiful to look at", "being on the inside", "something that extends without an end"], correctText: "anything that is built, such as a school", explanation: "A structure is any physical object that is constructed or built, such as a school or tower." },
+
+      // Part D (Defining Relative Pronouns)
+      { id: "U7-D1", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "PLACE · WHERE", prompt: "Mount Pleasant is the town ____ I grew up.", options: ["where", "which", "who", "whose"], correctText: "where", explanation: "Use WHERE for a place when a full clause follows ('I grew up there'). Notice: no commas in defining relative clauses!" },
+      { id: "U7-D2", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "THING · WHICH", prompt: "This is the camera ____ must be replaced.", options: ["which", "where", "who", "whose"], correctText: "which", explanation: "Use WHICH for things or objects acting as the subject ('must be replaced'). Notice: defining clauses take no commas." },
+      { id: "U7-D3", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "THING · THAT", prompt: "This is the book ____ my parents gave me.", options: ["that", "who", "where", "whose"], correctText: "that", explanation: "Use THAT (for things/objects) in defining relative clauses without commas. Who is for people, where is for places, and whose shows possession." },
+      { id: "U7-D4", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "PERSON · WHO", prompt: "That is the composer ____ wrote the new symphony.", options: ["who", "which", "where", "whose"], correctText: "who", explanation: "Use WHO for people performing the action ('wrote the new symphony')." },
+      { id: "U7-D5", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "WHERE vs WHICH", prompt: "Philadelphia is the city ____ Independence Hall is located.", options: ["where", "which", "who", "whose"], correctText: "where", explanation: "WHERE vs. WHICH tip: because the sentence means 'Independence Hall is located there (in that city)', use WHERE—not which!" },
+      { id: "U7-D6", unit: "u7", section: "Unit 7 · Part D (Relative Pronouns)", grammarTag: "PERSON · WHO", prompt: "They are the people ____ helped me move.", options: ["who", "which", "where", "whose"], correctText: "who", explanation: "Use WHO to introduce a defining clause about people ('the people who helped me move')." },
+
+      // Part E (Unscramble Questions)
+      { id: "U7-E1", unit: "u7", section: "Unit 7 · Part E (Question Order)", grammarTag: "PLACE · WHERE", chips: ["Is", "New York", "where", "the city", "grew up", "you"], prompt: "Put the words in the correct order to make a question.", options: ["Is New York the city where you grew up?", "Is New York where the city you grew up?", "Is the city New York where grew up you?", "Is New York the city which you grew up?"], correctText: "Is New York the city where you grew up?", explanation: "Correct question frame: Is + New York + the city + [where you grew up]? Keep the relative clause right after 'the city'." },
+      { id: "U7-E2", unit: "u7", section: "Unit 7 · Part E (Question Order)", grammarTag: "THING · THAT", chips: ["this", "Is", "the sculpture", "prize", "first", "that", "won"], prompt: "Put the words in the correct order to make a question.", options: ["Is this the sculpture that won first prize?", "Is the sculpture this that won first prize?", "Is this the sculpture that first prize won?", "Is this the sculpture who won first prize?"], correctText: "Is this the sculpture that won first prize?", explanation: "Start with 'Is this the sculpture' followed directly by the defining clause 'that won first prize?'." },
+      { id: "U7-E3", unit: "u7", section: "Unit 7 · Part E (Question Order)", grammarTag: "PERSON · WHO", chips: ["chefs", "the workers", "Are", "meals", "in restaurants", "prepare", "who"], prompt: "Put the words in the correct order to make a question.", options: ["Are chefs the workers who prepare meals in restaurants?", "Are the workers chefs who meals prepare in restaurants?", "Are chefs the workers who meals in restaurants prepare?", "Are chefs the workers where prepare meals in restaurants?"], correctText: "Are chefs the workers who prepare meals in restaurants?", explanation: "Order: Are chefs + the workers + [who prepare meals in restaurants]? Keep verb-object order ('prepare meals') inside the clause." },
+      { id: "U7-E4", unit: "u7", section: "Unit 7 · Part E (Question Order)", grammarTag: "THING · THAT", chips: ["the books", "mysteries", "Are", "that", "reading", "most enjoy", "you"], prompt: "Put the words in the correct order to make a question.", options: ["Are mysteries the books that you most enjoy reading?", "Are mysteries the books that most enjoy you reading?", "Are mysteries the books reading that you most enjoy?", "Are the books mysteries where you most enjoy reading?"], correctText: "Are mysteries the books that you most enjoy reading?", explanation: "Order: Are mysteries + the books + [that you most enjoy reading]? Remember: inside the clause, subject 'you' comes before 'most enjoy reading'." },
+
+      // === UNIT 8 (25 QUESTIONS — Part B dictation 4-33 skipped) ===
+      // Part A
+      { id: "U8-A1", unit: "u8", section: "Unit 8 · Part A (Vocab)", prompt: "To my classmates' ____, our science project won first prize in the contest.", options: ["astonishment", "eyepiece", "fragments", "bothered"], correctText: "astonishment", explanation: "Astonishment means great surprise. Notice 'bothered' is the unused distractor from the Unit 8 word bank." },
+      { id: "U8-A2", unit: "u8", section: "Unit 8 · Part A (Vocab)", prompt: "I turned the ____ of my microscope to see the slide better.", options: ["eyepiece", "fragments", "astonishment", "bothered"], correctText: "eyepiece", explanation: "An eyepiece is the top lens you look through on a microscope or telescope. 'Bothered' (annoyed/disturbed) does not fit here." },
+      { id: "U8-A3", unit: "u8", section: "Unit 8 · Part A (Vocab)", prompt: "Jim swept up the ____ of the broken light bulb from his desk.", options: ["fragments", "eyepiece", "scrambled", "bothered"], correctText: "fragments", explanation: "Fragments are small broken pieces—here, shards of glass from a light bulb. ('Bothered' is a verb/adjective, not a plural noun.)" },
+      { id: "U8-A4", unit: "u8", section: "Unit 8 · Part A (Vocab)", prompt: "The deer ____ up the side of the hill and ran away.", options: ["scrambled", "bothered", "fragments", "astonishment"], correctText: "scrambled", explanation: "Scrambled means climbed quickly using hands/feet or paws in a hurry. 'Bothered' is the extra unused word in the bank." },
+
+      // Part C (Unscramble Tiles & Match Definitions — minute IPA trap protected)
+      { id: "U8-C1", unit: "u8", section: "Unit 8 · Part C (Unscramble)", tiles: "IMGEA", prompt: "Unscramble the letters to form a Unit 8 vocabulary word.", options: ["image", "magic", "mirage", "agent"], correctText: "image", explanation: "I-M-G-E-A unscrambles to image, meaning a picture or likeness of a person or thing." },
+      { id: "U8-C2", unit: "u8", section: "Unit 8 · Part C (Unscramble)", tiles: "SSURSPA", prompt: "Unscramble the letters to form a Unit 8 vocabulary word.", options: ["surpass", "surface", "suppress", "purpose"], correctText: "surpass", explanation: "S-S-U-R-S-P-A unscrambles to surpass, meaning to go beyond or exceed a limit or expectation." },
+      { id: "U8-C3", unit: "u8", section: "Unit 8 · Part C (Unscramble)", tiles: "NIMTEU", grammarTag: "IPA: /maɪˈnjuːt/", prompt: "Unscramble these 6 letters to spell a Unit 8 adjective meaning extremely tiny amounts of something.", speakText: "Unscramble these six letters to spell a Unit 8 adjective meaning extremely tiny amounts of something.", options: ["minute", "minuet", "mutant", "invite"], correctText: "minute", explanation: "N-I-M-T-E-U unscrambles to the adjective MINUTE — Pronunciation Trap! Say /maɪˈnjuːt/ ('my-NOOT', meaning tiny), NOT /ˈmɪnɪt/ (60 seconds)!" },
+      { id: "U8-C4", unit: "u8", section: "Unit 8 · Part C (Match Definition)", badgeWord: "image", prompt: "Choose the matching definition for: image", options: ["something that looks like a person or thing", "when something or someone goes beyond or exceeds", "extremely tiny amounts of something", "to travel in a circle around an object"], correctText: "something that looks like a person or thing", explanation: "Image refers to a visual picture, reflection, or likeness of someone or something." },
+      { id: "U8-C5", unit: "u8", section: "Unit 8 · Part C (Match Definition)", badgeWord: "surpass", prompt: "Choose the matching definition for: surpass", options: ["when something or someone goes beyond or exceeds", "something that looks like a person or thing", "extremely tiny amounts of something", "to travel in a circle around an object"], correctText: "when something or someone goes beyond or exceeds", explanation: "Surpass means to do better than, exceed, or go beyond a previous mark." },
+      { id: "U8-C6", unit: "u8", section: "Unit 8 · Part C (Match Definition)", badgeWord: "minute", grammarTag: "IPA: /maɪˈnjuːt/", prompt: "Which Unit 8 definition matches this word? (Hint: adjective, NOT time!)", speakText: "Which Unit 8 definition matches this adjective? Hint: it does not mean sixty seconds.", options: ["extremely tiny amounts of something", "something that looks like a person or thing", "when something or someone goes beyond or exceeds", "to travel in a circle around an object"], correctText: "extremely tiny amounts of something", explanation: "Pronunciation Spotlight: as an adjective, MINUTE is pronounced /maɪˈnjuːt/ ('my-NOOT') and means extremely small or tiny!" },
+
+      // Part D (Identify Full Relative Clause with 'whose')
+      { id: "U8-D1", unit: "u8", section: "Unit 8 · Part D (Relative Clauses)", grammarTag: "POSSESSION · WHOSE", prompt: "Identify the full relative clause: \"Clara is the student whose beautiful photographs won first prize.\"", options: ["whose beautiful photographs won first prize", "Clara is the student", "whose beautiful photographs", "the student whose beautiful"], correctText: "whose beautiful photographs won first prize", explanation: "The full relative clause starts at 'whose' and includes its noun phrase + verb + object: 'whose beautiful photographs won first prize'. (No commas because it defines which student!)" },
+      { id: "U8-D2", unit: "u8", section: "Unit 8 · Part D (Relative Clauses)", grammarTag: "POSSESSION · WHOSE", prompt: "Identify the full relative clause: \"That is the author whose books inspired me to write.\"", options: ["whose books inspired me to write", "That is the author", "whose books inspired", "the author whose books"], correctText: "whose books inspired me to write", explanation: "Possessive 'whose' connects the author to 'books'. The complete clause runs through the end: 'whose books inspired me to write'." },
+      { id: "U8-D3", unit: "u8", section: "Unit 8 · Part D (Relative Clauses)", grammarTag: "POSSESSION · WHOSE", prompt: "Identify the full relative clause: \"Is Jeremy Clark the actor whose movie is so successful?\"", options: ["whose movie is so successful", "Is Jeremy Clark the actor", "whose movie is", "the actor whose movie"], correctText: "whose movie is so successful", explanation: "The defining clause begins at 'whose' and describes the actor: 'whose movie is so successful'." },
+      { id: "U8-D4", unit: "u8", section: "Unit 8 · Part D (Relative Clauses)", grammarTag: "POSSESSION · WHOSE", prompt: "Identify the full relative clause: \"Ms. Garcia is the biology teacher whose classes are always popular.\"", options: ["whose classes are always popular", "Ms. Garcia is the biology teacher", "whose classes are", "the biology teacher whose"], correctText: "whose classes are always popular", explanation: "The complete relative clause is 'whose classes are always popular'—it includes the pronoun, noun, linking verb, and description." },
+
+      // Part E (Choose who, which, or whose)
+      { id: "U8-E1", unit: "u8", section: "Unit 8 · Part E (Relative Pronouns)", grammarTag: "THING · WHICH", prompt: "History is the subject ____ I enjoy the most this semester.", options: ["which", "who", "whose", "where"], correctText: "which", explanation: "'Subject' is a thing/topic (not a person, place, or owner), so use WHICH." },
+      { id: "U8-E2", unit: "u8", section: "Unit 8 · Part E (Relative Pronouns)", grammarTag: "WHERE vs WHICH", prompt: "We scrambled up the hill ____ is near our cousin's farm.", options: ["which", "who", "whose", "where"], correctText: "which", explanation: "Tricky WHERE vs. WHICH trap! Even though 'hill' is a place, the verb 'is' immediately follows the blank and needs a SUBJECT pronoun → use WHICH (not where!)." },
+      { id: "U8-E3", unit: "u8", section: "Unit 8 · Part E (Relative Pronouns)", grammarTag: "PERSON · WHO", prompt: "Frank is the swimmer ____ will probably win today's race.", options: ["who", "which", "whose", "where"], correctText: "who", explanation: "'The swimmer' is a person doing the action ('will probably win'), so use WHO." },
+      { id: "U8-E4", unit: "u8", section: "Unit 8 · Part E (Relative Pronouns)", grammarTag: "PERSON · WHO", prompt: "Dino is the friend ____ helped make my video about school.", options: ["who", "which", "whose", "where"], correctText: "who", explanation: "'The friend' is a person acting as the subject of 'helped', so use WHO." },
+      { id: "U8-E5", unit: "u8", section: "Unit 8 · Part E (Relative Pronouns)", grammarTag: "WHOSE vs WHO'S", prompt: "Is she the artist ____ cartoons are so humorous?", options: ["whose", "who", "which", "who's"], correctText: "whose", explanation: "WHOSE vs. WHO'S spotlight! 'whose' shows possession (her cartoons), whereas 'who's' is short for 'who is' or 'who has'." },
+
+      // Part F (Scrambles & Inline SVG Picture Matching)
+      { id: "U8-F1", unit: "u8", section: "Unit 8 · Part F (Sentence Order)", grammarTag: "THING · THAT", chips: ["the painting", "There is", "I", "will enter", "that", "in the show"], prompt: "Put the words in the correct order to make a sentence.", options: ["There is the painting that I will enter in the show.", "There is the painting I that will enter in the show.", "There is the painting who I will enter in the show.", "There is that the painting I will enter in the show."], correctText: "There is the painting that I will enter in the show.", explanation: "The defining clause 'that I will enter in the show' goes immediately after 'the painting'." },
+      { id: "U8-F2", unit: "u8", section: "Unit 8 · Part F (Sentence Order)", grammarTag: "PERSON · WHO", chips: ["the graduate", "Sara", "is", "won", "to college", "who", "a scholarship"], prompt: "Put the words in the correct order to make a sentence.", options: ["Sara is the graduate who won a scholarship to college.", "Sara is who the graduate won a scholarship to college.", "Sara is the graduate which won a scholarship to college.", "Sara is the graduate who to college won a scholarship."], correctText: "Sara is the graduate who won a scholarship to college.", explanation: "'who won a scholarship to college' defines which graduate Sara is—keep 'who' directly after 'the graduate'." },
+      { id: "U8-F3", unit: "u8", section: "Unit 8 · Part F (Sentence Order)", grammarTag: "THING · WHICH", chips: ["a fragment", "Here", "of the ancient map", "on display", "is", "which", "is"], prompt: "Put the words in the correct order to make a sentence.", options: ["Here is a fragment of the ancient map which is on display.", "Here is a fragment of the ancient map is which on display.", "Here is a fragment which of the ancient map is on display.", "Here is a fragment of the ancient map who is on display."], correctText: "Here is a fragment of the ancient map which is on display.", explanation: "Keep the noun phrase together ('a fragment of the ancient map') followed by the clause 'which is on display'." },
+      { id: "U8-F4", unit: "u8", section: "Unit 8 · Part F (Picture Match)", svgKey: "painting", prompt: "Choose the sentence that best matches the illustration.", options: ["There is the painting that I will enter in the show.", "Sara is the graduate who won a scholarship to college.", "Here is a fragment of the ancient map which is on display.", "I turned the eyepiece of my microscope to see the slide better."], correctText: "There is the painting that I will enter in the show.", explanation: "The framed landscape artwork matches: 'There is the painting that I will enter in the show.'" },
+      { id: "U8-F5", unit: "u8", section: "Unit 8 · Part F (Picture Match)", svgKey: "graduate", prompt: "Choose the sentence that best matches the illustration.", options: ["Sara is the graduate who won a scholarship to college.", "There is the painting that I will enter in the show.", "Here is a fragment of the ancient map which is on display.", "To my classmates' astonishment, our science project won first prize."], correctText: "Sara is the graduate who won a scholarship to college.", explanation: "The graduation cap and tied diploma represent a scholarship graduate: 'Sara is the graduate who won a scholarship to college.'" },
+      { id: "U8-F6", unit: "u8", section: "Unit 8 · Part F (Picture Match)", svgKey: "map", prompt: "Choose the sentence that best matches the illustration.", options: ["Here is a fragment of the ancient map which is on display.", "Sara is the graduate who won a scholarship to college.", "There is the painting that I will enter in the show.", "The moving van will transport furniture from one location to another."], correctText: "Here is a fragment of the ancient map which is on display.", explanation: "A torn piece of an old map with a compass rose represents a 'fragment of the ancient map'." }
+    ];
+
+    /* =====================================================================
+       4. APPLICATION STATE & HELPERS
+       ===================================================================== */
+    const state = {
+      studentName: "",
+      scope: "all",
+      accent: "en-GB",
+      dark: false,
+      activeQuestions: [],
+      answers: {}, // { [questionId]: selectedOptionText }
+      currentIndex: 0,
+      examActive: false,
+      focusAlerts: 0,
+      blurTimer: null,
+      submitted: false,
+      completedAt: "",
+      verifyCode: "",
+      scoreSummary: null,
+      certDataUrl: ""
+    };
+
+    function shuffle(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatPromptHtml(text) {
+      return escapeHtml(text).replace(/____/g, '<span class="blank-slot" aria-label="blank"></span>');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    // In-App Browser Detector
+    (function detectInApp() {
+      const ua = navigator.userAgent || "";
+      const isRestricted = /Telegram|WhatsApp|FBAV|Instagram|wv/i.test(ua) ||
+                           location.protocol === "file:" ||
+                           location.protocol === "content:";
+      if (isRestricted) {
+        document.getElementById("inapp-banner").classList.remove("hidden");
+      }
+    })();
+
+    function dismissInAppBanner() {
+      document.getElementById("inapp-banner").classList.add("hidden");
+    }
+
+    /* =====================================================================
+       5. THEME & SLIDE COLOR ROTATION
+       ===================================================================== */
+    function applySlideTheme(idx) {
+      const theme = THEMES[idx % THEMES.length];
+      const pal = state.dark ? theme.dark : theme.light;
+      const root = document.documentElement.style;
+      root.setProperty("--slide-soft", pal.soft);
+      root.setProperty("--slide-accent", pal.accent);
+      root.setProperty("--slide-deep", pal.deep);
+      root.setProperty("--slide-border", pal.border);
+      root.setProperty("--slide-grad", pal.grad);
+      root.setProperty("--slide-header-text", pal.hText);
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle("dark", state.dark);
+      document.getElementById("icon-moon").classList.toggle("hidden", state.dark);
+      document.getElementById("icon-sun").classList.toggle("hidden", !state.dark);
+      applySlideTheme(state.currentIndex);
+      try { localStorage.setItem("od6_u78_theme", state.dark ? "dark" : "light"); } catch (e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem("od6_u78_theme");
+        if (saved === "dark") {
+          state.dark = true;
+          document.documentElement.classList.add("dark");
+          document.getElementById("icon-moon").classList.add("hidden");
+          document.getElementById("icon-sun").classList.remove("hidden");
+        }
+      } catch (e) {}
+      applySlideTheme(0);
+    })();
+
+    /* =====================================================================
+       6. WELCOME & EXAM INITIALIZATION
+       ===================================================================== */
+    function setScope(scope) {
+      state.scope = scope;
+      document.querySelectorAll("#scope-grid .scope-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.scope === scope);
+      });
+    }
+
+    document.getElementById("start-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("student-name");
+      const nameVal = nameInput.value.trim();
+      const errEl = document.getElementById("name-error");
+      if (!nameVal) {
+        errEl.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      state.studentName = nameVal;
+      state.answers = {};
+      state.currentIndex = 0;
+      state.focusAlerts = 0;
+      state.submitted = false;
+      state.examActive = true;
+
+      // Filter scope & shuffle options ONCE per session
+      const filtered = BANK.filter(q => state.scope === "all" || q.unit === state.scope);
+      state.activeQuestions = filtered.map(q => ({
+        ...q,
+        shuffledOptions: shuffle(q.options)
+      }));
+
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("results-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("progress-wrap").classList.remove("hidden");
+      document.getElementById("top-grid-btn").classList.remove("hidden");
+      document.getElementById("top-submit-btn").classList.remove("hidden");
+
+      renderSlide();
+    });
+
+    /* =====================================================================
+       7. AUDIO PLAYBACK (UK / US + WEB AUDIO CHIME FALLBACK)
+       ===================================================================== */
+    function toggleAccent() {
+      state.accent = state.accent === "en-GB" ? "en-US" : "en-GB";
+      document.getElementById("accent-btn").textContent = state.accent === "en-GB" ? "🇬🇧 UK" : "🇺🇸 US";
+      showToast(`Voice set to ${state.accent === "en-GB" ? "British (UK)" : "American (US)"}`);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function speakCurrent() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      const rawText = q.speakText ? q.speakText : q.prompt;
+      const cleanText = rawText.replace(/____/g, ", blank, ");
+      const btn = document.getElementById("listen-btn");
+      const label = document.getElementById("listen-text");
+      const eq = document.getElementById("eq-bars");
+      const notice = document.getElementById("audio-notice");
+
+      const setSpeaking = (on) => {
+        btn.classList.toggle("speaking", on);
+        eq.classList.toggle("hidden", !on);
+        label.textContent = on ? "Playing" : "Listen";
+      };
+
+      notice.classList.add("hidden");
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          const voices = window.speechSynthesis.getVoices() || [];
+          const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(state.accent.toLowerCase())) ||
+                        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+          if (match) utter.voice = match;
+          utter.lang = state.accent;
+          utter.rate = 0.94;
+
+          let started = false;
+          utter.onstart = () => { started = true; setSpeaking(true); };
+          utter.onend = () => setSpeaking(false);
+          utter.onerror = () => {
+            setSpeaking(false);
+            playChime();
+            notice.textContent = "Audio preview unavailable in this viewer — open in Chrome/Safari for voice.";
+            notice.classList.remove("hidden");
+          };
+          window.speechSynthesis.speak(utter);
+
+          setTimeout(() => {
+            if (!started) {
+              setSpeaking(true);
+              playChime();
+              notice.textContent = "Audio preview unavailable in this viewer — open in Chrome/Safari for voice.";
+              notice.classList.remove("hidden");
+              setTimeout(() => setSpeaking(false), 1100);
+            }
+          }, 380);
+          return;
+        } catch (e) {}
+      }
+
+      playChime();
+      notice.textContent = "Audio preview unavailable in this viewer — open in Chrome/Safari for voice.";
+      notice.classList.remove("hidden");
+    }
+
+    /* =====================================================================
+       8. RENDER SLIDE & STRICT EXAM MODE SELECTION
+       ===================================================================== */
+    function updateCounts() {
+      const total = state.activeQuestions.length;
+      const done = Object.keys(state.answers).length;
+      const pos = state.currentIndex + 1;
+      const pct = Math.round((pos / total) * 100);
+      document.getElementById("progress-label").textContent = `${pos} / ${total} • ${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("answered-top").textContent = `Answered: ${done} / ${total}`;
+      document.getElementById("answered-pill").textContent = `Answered: ${done} / ${total}`;
+    }
+
+    function renderSlide() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      applySlideTheme(state.currentIndex);
+
+      const card = document.getElementById("quiz-screen");
+      card.classList.remove("animate-in");
+      void card.offsetWidth;
+      card.classList.add("animate-in");
+
+      document.getElementById("slide-section").textContent = q.section;
+      document.getElementById("slide-counter").textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById("listen-text").textContent = "Listen";
+      document.getElementById("eq-bars").classList.add("hidden");
+      document.getElementById("listen-btn").classList.remove("speaking");
+      document.getElementById("audio-notice").classList.add("hidden");
+
+      // Special Visual Slot (SVG Artwork, Letter Tiles, Word Chips, or Target Word Badge)
+      const visualSlot = document.getElementById("visual-slot");
+      visualSlot.innerHTML = "";
+      visualSlot.classList.add("hidden");
+
+      if (q.svgKey && SVGS[q.svgKey]) {
+        visualSlot.innerHTML = `<div class="svg-frame">${SVGS[q.svgKey]}</div>`;
+        visualSlot.classList.remove("hidden");
+      } else if (q.tiles) {
+        visualSlot.innerHTML = `<div class="tiles-row">${q.tiles.split("").map(c => `<span class="letter-tile">${c}</span>`).join("")}</div>`;
+        visualSlot.classList.remove("hidden");
+      } else if (q.chips) {
+        visualSlot.innerHTML = `<div class="word-chips-row">${q.chips.map(w => `<span class="word-chip">${escapeHtml(w)}</span>`).join("")}</div>`;
+        visualSlot.classList.remove("hidden");
+      } else if (q.badgeWord) {
+        visualSlot.innerHTML = `<span class="target-word-badge">${escapeHtml(q.badgeWord)}</span>`;
+        visualSlot.classList.remove("hidden");
+      }
+
+      document.getElementById("prompt-text").innerHTML = formatPromptHtml(q.prompt);
+
+      // Render 4 Shuffled Options (A, B, C, D)
+      const letters = ["A", "B", "C", "D"];
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+      const chosen = state.answers[q.id];
+
+      q.shuffledOptions.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn" + (chosen === optText ? " selected" : "");
+        btn.innerHTML = `
+          <span class="opt-letter">${letters[i]}</span>
+          <span class="opt-label">${escapeHtml(optText)}</span>
+          <span class="opt-saved-tag">Saved</span>
+        `;
+        btn.addEventListener("click", () => selectOption(optText));
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").disabled = state.currentIndex === 0;
+      document.getElementById("prev-btn").style.opacity = state.currentIndex === 0 ? "0.45" : "1";
+      document.getElementById("next-label").textContent = state.currentIndex === total - 1 ? "Submit Exam" : "Next";
+
+      updateCounts();
+    }
+
+    function selectOption(optText) {
+      const q = state.activeQuestions[state.currentIndex];
+      state.answers[q.id] = optText;
+
+      const btns = document.querySelectorAll("#options-grid .opt-btn");
+      btns.forEach((btn, i) => {
+        const isPicked = q.shuffledOptions[i] === optText;
+        btn.classList.toggle("selected", isPicked);
+      });
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([12]); } catch (e) {}
+      }
+      updateCounts();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderSlide();
+      }
+    }
+
+    function goNextOrSubmit() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderSlide();
+      } else {
+        openSubmitModal();
+      }
+    }
+
+    /* =====================================================================
+       9. QUESTION NAVIGATOR GRID & CONFIRM SUBMIT MODAL
+       ===================================================================== */
+    function openNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      grid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isDone = Boolean(state.answers[q.id]);
+        btn.className = "grid-tile" + (isDone ? " done" : "") + (idx === state.currentIndex ? " current" : "");
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          closeNavGrid();
+          renderSlide();
+        };
+        grid.appendChild(btn);
+      });
+      document.getElementById("grid-modal").classList.remove("hidden");
+    }
+
+    function closeNavGrid() {
+      document.getElementById("grid-modal").classList.add("hidden");
+    }
+
+    function openSubmitModal() {
+      const total = state.activeQuestions.length;
+      const done = Object.keys(state.answers).length;
+      const missing = total - done;
+      const summary = document.getElementById("submit-summary-text");
+      const jumpBtn = document.getElementById("jump-unanswered-btn");
+
+      if (missing === 0) {
+        summary.innerHTML = `Awesome! You answered all <strong>${total} / ${total}</strong> questions. Ready to unlock your results and verified certificate?`;
+        jumpBtn.classList.add("hidden");
+      } else {
+        summary.innerHTML = `You answered <strong>${done} / ${total}</strong> questions. <strong>${missing}</strong> ${missing === 1 ? "item is" : "items are"} still unanswered.`;
+        jumpBtn.classList.remove("hidden");
+      }
+      document.getElementById("submit-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submit-modal").classList.add("hidden");
+    }
+
+    function jumpFirstUnanswered() {
+      const idx = state.activeQuestions.findIndex(q => !state.answers[q.id]);
+      if (idx >= 0) {
+        state.currentIndex = idx;
+        closeSubmitModal();
+        renderSlide();
+      }
+    }
+
+    /* =====================================================================
+       10. FOCUS SHIELD & ACADEMIC INTEGRITY
+       ===================================================================== */
+    function isAnyModalOpen() {
+      return !document.getElementById("submit-modal").classList.contains("hidden") ||
+             !document.getElementById("grid-modal").classList.contains("hidden") ||
+             !document.getElementById("cert-modal").classList.contains("hidden");
+    }
+
+    function triggerFocusShield() {
+      if (!state.examActive || state.submitted || isAnyModalOpen()) return;
+      const shield = document.getElementById("focus-shield");
+      if (shield.classList.contains("hidden")) {
+        state.focusAlerts++;
+        document.getElementById("shield-count-text").textContent = `Alerts logged: ${state.focusAlerts}`;
+        shield.classList.remove("hidden");
+      }
+    }
+
+    function dismissFocusShield() {
+      document.getElementById("focus-shield").classList.add("hidden");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) triggerFocusShield();
+    });
+
+    window.addEventListener("blur", () => {
+      clearTimeout(state.blurTimer);
+      state.blurTimer = setTimeout(() => {
+        if (!document.hasFocus()) triggerFocusShield();
+      }, 300);
+    });
+
+    document.addEventListener("contextmenu", e => {
+      if (state.examActive && !state.submitted) e.preventDefault();
+    });
+    document.addEventListener("copy", e => {
+      if (state.examActive && !state.submitted) {
+        e.preventDefault();
+        triggerFocusShield();
+      }
+    });
+    document.addEventListener("cut", e => {
+      if (state.examActive && !state.submitted) {
+        e.preventDefault();
+        triggerFocusShield();
+      }
+    });
+    document.addEventListener("keyup", e => {
+      if (state.examActive && !state.submitted && e.key === "PrintScreen") triggerFocusShield();
+    });
+
+    /* =====================================================================
+       11. KEYBOARD SHORTCUTS (1–4, R, ←, →, ENTER)
+       ===================================================================== */
+    document.addEventListener("keydown", (e) => {
+      if (!state.examActive || state.submitted) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea") return;
+
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === "c" || (e.shiftKey && k === "s"))) {
+        e.preventDefault();
+        triggerFocusShield();
+        return;
+      }
+
+      if (isAnyModalOpen() || !document.getElementById("focus-shield").classList.contains("hidden")) return;
+
+      if (["1", "2", "3", "4"].includes(k)) {
+        const idx = parseInt(k, 10) - 1;
+        const q = state.activeQuestions[state.currentIndex];
+        if (q && q.shuffledOptions[idx]) selectOption(q.shuffledOptions[idx]);
+      } else if (k === "r") {
+        e.preventDefault();
+        speakCurrent();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPrev();
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        goNextOrSubmit();
+      }
+    });
+
+    /* =====================================================================
+       12. SUBMIT EXAM, VERIFICATION CODE, RESULTS & REVIEW
+       ===================================================================== */
+    function computeVerifyCode(seed) {
+      let h1 = 0x811c9dc5 ^ seed.length;
+      let h2 = 0x01000193 ^ seed.length;
+      for (let i = 0; i < seed.length; i++) {
+        const c = seed.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 16777619);
+        h2 = Math.imul(h2 ^ c, 2246822507);
+      }
+      const p1 = ((h1 >>> 0).toString(36).toUpperCase() + "0000").slice(0, 4);
+      const p2 = ((h2 >>> 0).toString(36).toUpperCase() + "0000").slice(0, 4);
+      return `OD6-78-${p1}-${p2}`;
+    }
+
+    function getPerfLabel(pct) {
+      if (pct >= 90) return "Outstanding Studio Star";
+      if (pct >= 80) return "Awesome Work";
+      if (pct >= 65) return "Solid Progress";
+      return "Keep Practicing — Review Tips Below";
+    }
+
+    function submitExam() {
+      closeSubmitModal();
+      state.examActive = false;
+      state.submitted = true;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const now = new Date();
+      state.completedAt = now.toLocaleString("en-US", {
+        year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      let totalCorrect = 0;
+      let u7C = 0, u7T = 0, u8C = 0, u8T = 0;
+      state.activeQuestions.forEach(q => {
+        const picked = state.answers[q.id];
+        const ok = picked === q.correctText;
+        if (ok) totalCorrect++;
+        if (q.unit === "u7") { u7T++; if (ok) u7C++; }
+        if (q.unit === "u8") { u8T++; if (ok) u8C++; }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = Math.round((totalCorrect / total) * 100);
+      const scopeLabel = state.scope === "all" ? "All Units (51 Qs)" : state.scope === "u7" ? "Unit 7 Only (26 Qs)" : "Unit 8 Only (25 Qs)";
+      state.verifyCode = computeVerifyCode(`${state.studentName}|${state.scope}|${totalCorrect}|${total}|${state.focusAlerts}|${state.completedAt}`);
+      state.scoreSummary = { totalCorrect, total, pct, u7C, u7T, u8C, u8T, scopeLabel, badge: getPerfLabel(pct) };
+
+      // Switch screens
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("progress-wrap").classList.add("hidden");
+      document.getElementById("top-grid-btn").classList.add("hidden");
+      document.getElementById("top-submit-btn").classList.add("hidden");
+      document.getElementById("results-screen").classList.remove("hidden");
+
+      // Populate Scorecard UI
+      document.getElementById("perf-badge-text").textContent = state.scoreSummary.badge;
+      document.getElementById("ring-pct").textContent = `${pct}%`;
+      document.getElementById("ring-frac").textContent = `${totalCorrect} / ${total}`;
+      document.getElementById("res-name").textContent = state.studentName;
+      document.getElementById("res-scope").textContent = scopeLabel;
+      document.getElementById("res-date").textContent = state.completedAt;
+      document.getElementById("res-verify-code").textContent = state.verifyCode;
+
+      const circ = 301.59;
+      setTimeout(() => {
+        document.getElementById("ring-progress").style.strokeDashoffset = circ - (pct / 100) * circ;
+      }, 80);
+
+      document.getElementById("u7-bar-wrap").classList.toggle("hidden", u7T === 0);
+      document.getElementById("u8-bar-wrap").classList.toggle("hidden", u8T === 0);
+      if (u7T > 0) {
+        const u7Pct = Math.round((u7C / u7T) * 100);
+        document.getElementById("u7-bar-text").textContent = `${u7C} / ${u7T} (${u7Pct}%)`;
+        setTimeout(() => { document.getElementById("u7-bar-fill").style.width = `${u7Pct}%`; }, 120);
+      }
+      if (u8T > 0) {
+        const u8Pct = Math.round((u8C / u8T) * 100);
+        document.getElementById("u8-bar-text").textContent = `${u8C} / ${u8T} (${u8Pct}%)`;
+        setTimeout(() => { document.getElementById("u8-bar-fill").style.width = `${u8Pct}%`; }, 120);
+      }
+
+      const shieldBadge = document.getElementById("res-shield-badge");
+      const shieldText = document.getElementById("res-shield-text");
+      if (state.focusAlerts === 0) {
+        shieldBadge.className = "shield-badge shield-clean";
+        shieldText.textContent = "Clean Session · 0 Alerts";
+      } else {
+        shieldBadge.className = "shield-badge shield-warn";
+        shieldText.textContent = `${state.focusAlerts} Focus Alert${state.focusAlerts === 1 ? "" : "s"} Logged`;
+      }
+
+      // Telegram Pre-filled Share Link
+      document.getElementById("telegram-link").href =
+        `https://t.me/share/url?url=&text=${encodeURIComponent(buildReceiptText())}`;
+
+      renderReview("all");
+      if (pct >= 80) launchConfetti();
+    }
+
+    function buildReceiptText() {
+      const s = state.scoreSummary;
+      return [
+        "Oxford Discover 6 • Units 7 & 8 Assessment",
+        "Diploma Language Center • Teacher Hassani-Nejad",
+        `Student: ${state.studentName}`,
+        `Scope: ${s.scopeLabel}`,
+        `Score: ${s.totalCorrect} / ${s.total} (${s.pct}%) — ${s.badge}`,
+        s.u7T > 0 ? `Unit 7: ${s.u7C}/${s.u7T}` : null,
+        s.u8T > 0 ? `Unit 8: ${s.u8C}/${s.u8T}` : null,
+        `Mode: Exam Mode (Locked Until End)`,
+        `Focus Shield: ${state.focusAlerts === 0 ? "Clean Session (0 Alerts)" : state.focusAlerts + " Alert(s) Logged"}`,
+        `Date: ${state.completedAt}`,
+        `Verification Code: ${state.verifyCode}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyReceipt() {
+      const text = buildReceiptText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("Receipt copied! Paste into Telegram or WhatsApp."),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Receipt copied! Paste into Telegram or WhatsApp.");
+      } catch (e) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderReview(filter) {
+      document.querySelectorAll("#review-filters .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+
+      const items = state.activeQuestions
+        .map((q, idx) => ({ q, idx: idx + 1, picked: state.answers[q.id] || null }))
+        .filter(item => {
+          const ok = item.picked === item.q.correctText;
+          if (filter === "missed") return !ok;
+          if (filter === "u7") return item.q.unit === "u7";
+          if (filter === "u8") return item.q.unit === "u8";
+          return true;
+        });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div style="padding:18px;border-radius:14px;background:var(--ok-bg);color:var(--ok-text);font-weight:800;text-align:center;">Nailed it! Zero missed questions in this view.</div>`;
+        return;
+      }
+
+      items.forEach(({ q, idx, picked }) => {
+        const ok = picked === q.correctText;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (ok ? "rev-ok" : "rev-bad");
+
+        let mediaHtml = "";
+        if (q.svgKey && SVGS[q.svgKey]) {
+          mediaHtml = `<div class="rev-svg-thumb">${SVGS[q.svgKey]}</div>`;
+        } else if (q.tiles) {
+          mediaHtml = `<div class="tiles-row" style="justify-content:flex-start;margin-bottom:8px;">${q.tiles.split("").map(c => `<span class="letter-tile" style="width:28px;height:30px;font-size:13px;border-radius:7px;border-bottom-width:2px;">${c}</span>`).join("")}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="rev-head">
+            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>Q${idx} • ${escapeHtml(q.section)}</span>
+              ${q.grammarTag ? `<span class="grammar-tag">${escapeHtml(q.grammarTag)}</span>` : ""}
+            </span>
+            <span>${ok ? "✓ Nailed it!" : "✗ Missed"}</span>
+          </div>
+          ${mediaHtml}
+          <p style="font-size:14px;font-weight:700;margin-bottom:6px;">${formatPromptHtml(q.prompt)}</p>
+          <p style="font-size:12.5px;font-weight:700;">Your answer: <span>${picked ? escapeHtml(picked) : "<em>(Unanswered)</em>"}</span></p>
+          ${!ok ? `<p style="font-size:12.5px;font-weight:800;margin-top:2px;">Correct answer: ${escapeHtml(q.correctText)}</p>` : ""}
+          <div class="rev-explanation"><strong>${ok ? "Nice work!" : "Tricky one! Here's the shortcut:"}</strong> ${escapeHtml(q.explanation)}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       13. NATIVE HTML5 <CANVAS> CERTIFICATE PNG GENERATOR (1000 x 1260)
+       ===================================================================== */
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawStar(ctx, cx, cy, outerR, innerR, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4 - Math.PI / 2;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function buildCertificateDataUrl() {
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const s = state.scoreSummary;
+
+      // Soft pastel-gradient outer studio border
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#f7d6e2");
+      bgGrad.addColorStop(0.5, "#e2d6f5");
+      bgGrad.addColorStop(1, "#cfe8dc");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Inner crisp cream/white certificate card
+      roundRectPath(ctx, 42, 42, W - 84, H - 84, 34);
+      ctx.fillStyle = "#fffdf9";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#dfd2ea";
+      ctx.stroke();
+
+      // Delicate corner star accents
+      drawStar(ctx, 98, 98, 16, 5, "#d88ca8");
+      drawStar(ctx, W - 98, 98, 16, 5, "#9c82d1");
+      drawStar(ctx, 98, H - 98, 14, 4, "#6cb096");
+      drawStar(ctx, W - 98, H - 98, 14, 4, "#d9a252");
+
+      // Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#7353b5";
+      ctx.font = "800 22px system-ui, -apple-system, sans-serif";
+      ctx.fillText("DIPLOMA LANGUAGE CENTER", W / 2, 134);
+
+      ctx.fillStyle = "#8f2d4f";
+      ctx.font = "700 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Teacher Hassani-Nejad", W / 2, 168);
+
+      // Delicate dashed divider
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#dccde6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(150, 198);
+      ctx.lineTo(W - 150, 198);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Title
+      ctx.fillStyle = "#2b2135";
+      ctx.font = "800 42px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Oxford Discover 6 • Units 7 & 8", W / 2, 266);
+
+      ctx.fillStyle = "#6c5980";
+      ctx.font = "700 25px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Official Exam Scorecard", W / 2, 310);
+
+      // Student & Meta Box
+      roundRectPath(ctx, 96, 354, W - 192, 178, 22);
+      ctx.fillStyle = "#f9f5fc";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#e3d6f0";
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#857496";
+      ctx.font = "800 15px system-ui, -apple-system, sans-serif";
+      ctx.fillText("STUDENT NAME", 132, 398);
+      ctx.fillText("DATE & TIME", 580, 398);
+
+      ctx.fillStyle = "#2b2135";
+      ctx.font = "800 26px system-ui, -apple-system, sans-serif";
+      ctx.fillText(state.studentName.slice(0, 26), 132, 434);
+      ctx.font = "700 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText(state.completedAt, 580, 432);
+
+      ctx.fillStyle = "#857496";
+      ctx.font = "800 15px system-ui, -apple-system, sans-serif";
+      ctx.fillText("SCOPE", 132, 476);
+      ctx.fillText("MODE", 580, 476);
+
+      ctx.fillStyle = "#4d3866";
+      ctx.font = "700 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText(s.scopeLabel, 132, 506);
+      ctx.fillText("Exam Mode — Locked Until End", 580, 506);
+
+      // Big Score Card
+      roundRectPath(ctx, 96, 566, W - 192, 170, 24);
+      const scoreGrad = ctx.createLinearGradient(96, 566, W - 96, 736);
+      scoreGrad.addColorStop(0, "#fdf2f5");
+      scoreGrad.addColorStop(1, "#f2edfa");
+      ctx.fillStyle = scoreGrad;
+      ctx.fill();
+      ctx.strokeStyle = "#e6cddc";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#7353b5";
+      ctx.font = "900 72px ui-monospace, monospace";
+      ctx.fillText(`${s.pct}%`, W / 2, 650);
+
+      ctx.fillStyle = "#2b2135";
+      ctx.font = "800 28px ui-monospace, monospace";
+      ctx.fillText(`${s.totalCorrect} / ${s.total}`, W / 2, 694);
+
+      ctx.fillStyle = "#8f2d4f";
+      ctx.font = "700 19px system-ui, -apple-system, sans-serif";
+      ctx.fillText(s.badge, W / 2, 722);
+
+      // Unit 7 & Unit 8 Accuracy Bars
+      ctx.textAlign = "left";
+      let y = 788;
+      if (s.u7T > 0) {
+        const p7 = Math.round((s.u7C / s.u7T) * 100);
+        ctx.fillStyle = "#8f2d4f";
+        ctx.font = "800 21px system-ui, -apple-system, sans-serif";
+        ctx.fillText("Unit 7 Accuracy", 104, y);
+        ctx.textAlign = "right";
+        ctx.font = "800 21px ui-monospace, monospace";
+        ctx.fillText(`${s.u7C} / ${s.u7T} (${p7}%)`, W - 104, y);
+        ctx.textAlign = "left";
+        roundRectPath(ctx, 104, y + 14, W - 208, 22, 11);
+        ctx.fillStyle = "#f2e8ee";
+        ctx.fill();
+        roundRectPath(ctx, 104, y + 14, Math.max(22, ((W - 208) * p7) / 100), 22, 11);
+        ctx.fillStyle = "#b84a6e";
+        ctx.fill();
+        y += 88;
+      }
+      if (s.u8T > 0) {
+        const p8 = Math.round((s.u8C / s.u8T) * 100);
+        ctx.fillStyle = "#285947";
+        ctx.font = "800 21px system-ui, -apple-system, sans-serif";
+        ctx.fillText("Unit 8 Accuracy", 104, y);
+        ctx.textAlign = "right";
+        ctx.font = "800 21px ui-monospace, monospace";
+        ctx.fillText(`${s.u8C} / ${s.u8T} (${p8}%)`, W - 104, y);
+        ctx.textAlign = "left";
+        roundRectPath(ctx, 104, y + 14, W - 208, 22, 11);
+        ctx.fillStyle = "#e6f2ec";
+        ctx.fill();
+        roundRectPath(ctx, 104, y + 14, Math.max(22, ((W - 208) * p8) / 100), 22, 11);
+        ctx.fillStyle = "#3b7a62";
+        ctx.fill();
+        y += 88;
+      }
+
+      // Focus Shield Status & Verification Code
+      roundRectPath(ctx, 96, 982, W - 192, 116, 18);
+      ctx.fillStyle = state.focusAlerts === 0 ? "#eef7f3" : "#fef7e6";
+      ctx.fill();
+      ctx.strokeStyle = state.focusAlerts === 0 ? "#78b59a" : "#d9a043";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = state.focusAlerts === 0 ? "#225440" : "#744d10";
+      ctx.font = "800 20px system-ui, -apple-system, sans-serif";
+      const shieldMsg = state.focusAlerts === 0
+        ? "Focus Shield: Clean Session · 0 Alerts"
+        : `Focus Shield: ${state.focusAlerts} Focus Alert${state.focusAlerts === 1 ? "" : "s"} Logged`;
+      ctx.fillText(shieldMsg, W / 2, 1026);
+
+      ctx.fillStyle = "#2b2135";
+      ctx.font = "800 22px ui-monospace, monospace";
+      ctx.fillText(`VERIFICATION: ${state.verifyCode}`, W / 2, 1068);
+
+      // Footer Credit
+      ctx.fillStyle = "#857496";
+      ctx.font = "700 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Made with ♥ by Teacher Hassani-Nejad", W / 2, 1166);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function downloadCertificatePNG() {
+      const dataUrl = buildCertificateDataUrl();
+      state.certDataUrl = dataUrl;
+      const safeName = state.studentName.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "student";
+
+      // Trigger direct download
+      try {
+        const a = document.createElement("a");
+        a.download = `OD6_Units7_8_${safeName}.png`;
+        a.href = dataUrl;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {}
+
+      // Also open Preview / Press-and-Hold modal as a reliable mobile fallback
+      document.getElementById("cert-preview-img").src = dataUrl;
+      document.getElementById("cert-modal").classList.remove("hidden");
+    }
+
+    function closeCertModal() {
+      document.getElementById("cert-modal").classList.add("hidden");
+    }
+
+    /* =====================================================================
+       14. PASTEL CONFETTI & RETAKE EXAM
+       ===================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ["#e4a0b7", "#b8a4e3", "#90c9b1", "#f3b89b", "#9bb8ea", "#f0d28c"];
+      const bits = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6 - 20,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 4,
+        c: palette[Math.floor(Math.random() * palette.length)],
+        vy: Math.random() * 3.1 + 2,
+        vx: (Math.random() - 0.5) * 2.2,
+        a: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.14
+      }));
+
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bits.forEach(b => {
+          b.y += b.vy;
+          b.x += b.vx;
+          b.a += b.spin;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.a);
+          ctx.fillStyle = b.c;
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 210) requestAnimationFrame(frame);
+        else canvas.classList.add("hidden");
+      }
+      frame();
+    }
+
+    function retakeExam() {
+      document.getElementById("confetti-canvas").classList.add("hidden");
+      document.getElementById("results-screen").classList.add("hidden");
+      document.getElementById("welcome-screen").classList.remove("hidden");
+      document.getElementById("ring-progress").style.strokeDashoffset = 301.59;
+      document.getElementById("u7-bar-fill").style.width = "0%";
+      document.getElementById("u8-bar-fill").style.width = "0%";
+      applySlideTheme(0);
+    }
+  </script>
+</body>
+</html>

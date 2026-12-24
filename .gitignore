@@ -1,0 +1,13 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+*.swp
+
+# Local test exports / source PDFs (keep copyrighted PDFs out of public repos)
+*.pdf
+*.tmp
